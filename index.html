@@ -1,1 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="Mechanical Engineering Practical Training Notebook">
+<title>Mechanical Training Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#2a9d8f;--bg:#f3f6f8;--card:#fff;--ink:#172b3a;--muted:#667887;--line:#dce5eb;--danger:#c0392b;--shadow:0 8px 28px #102a4310}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;gap:12px;padding:0 18px;position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #0002}.brand{font:800 17px Manrope,sans-serif;letter-spacing:-.3px}.brand small{display:block;font:400 10px "DM Sans";opacity:.72;letter-spacing:1.5px;text-transform:uppercase}.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 64px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}.main{padding:24px;min-width:0}.side-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);margin:12px 8px}.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#42596b;margin:2px 0;display:flex;gap:10px;align-items:center}.navbtn.active,.navbtn:hover{background:#eaf3f6;color:var(--blue);font-weight:700}.project-list{margin-top:6px}.project-link{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;color:#42596b;font-size:13px;cursor:pointer}.project-link:hover,.project-link.active{background:#edf5f7;color:var(--blue)}.project-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.content-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}.eyebrow{color:var(--teal);font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:1.4px}.heading{font:800 clamp(23px,3vw,32px) Manrope,sans-serif;margin:5px 0}.sub{color:var(--muted);font-size:13px;line-height:1.5}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 13px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}.btn.danger{color:var(--danger);border-color:#f0c9c5}.btn.small{padding:7px 9px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 7px;font:700 16px Manrope}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stat{font:800 27px Manrope;color:var(--navy)}.tag{display:inline-flex;padding:4px 8px;background:#eaf4f4;color:#20776f;border-radius:99px;font-size:10px;font-weight:800}.empty{padding:45px 20px;text-align:center;border:1px dashed #c5d3dc;border-radius:14px;background:#ffffffa8}.empty .symbol{font-size:32px}.empty h3{margin:10px 0 5px}.empty p{color:var(--muted);font-size:13px;margin:0 auto 15px;max-width:380px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.crumb{font-size:12px;color:var(--muted);margin-bottom:12px}.crumb button{border:0;background:none;color:var(--blue);padding:0}.two-col{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}.list-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;height:max-content}.list-item{padding:11px;border-radius:9px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:8px}.list-item:hover,.list-item.active{background:#eaf3f6;color:var(--blue);font-weight:700}.entry{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}.entry h3{margin:0;font:700 17px Manrope}.entry-meta{color:var(--muted);font-size:11px;margin:5px 0 12px}.entry-body{white-space:pre-wrap;line-height:1.65;font-size:14px;overflow-wrap:anywhere}.entry-body h4{margin:12px 0 5px}.entry-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin-top:12px}.media-item{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f7fafb}.media-item img,.media-item video{width:100%;height:125px;object-fit:cover;display:block;background:#e6edf1}.media-item .media-caption{padding:7px;font-size:11px;overflow-wrap:anywhere}.media-item a{color:var(--blue)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#405668}.field input,.field textarea,.field select{width:100%;border:1px solid #cfdbe3;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #176b8715}.field textarea{min-height:110px;resize:vertical;line-height:1.5}.hint{font-size:11px;color:var(--muted)}.modal-backdrop{position:fixed;inset:0;background:#0b1d2bc0;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:16px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:20px;box-shadow:0 20px 80px #0004}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h2{font:800 20px Manrope;margin:0}.close{border:0;background:#edf2f5;border-radius:50%;width:32px;height:32px;font-size:19px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102a43;color:white;padding:11px 16px;border-radius:10px;z-index:100;box-shadow:var(--shadow);font-size:13px;max-width:90%;display:none}.toast.show{display:block}.status{font-size:11px;color:#b8d4df;margin-left:6px}.mobile-menu{display:none}.upload-zone{border:1px dashed #aabdc9;border-radius:10px;padding:14px;background:#f8fbfc}.upload-zone input{border:0;padding:5px 0}.section-title{font:700 13px Manrope;margin:16px 0 9px;color:#29485b}.checkline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.hidden{display:none!important}#pdfStage{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;padding:30px;z-index:-1}.pdf-page{width:100%;padding:24px 18px 30px;background:white;page-break-after:always;font-family:Arial,sans-serif;color:#172b3a}.pdf-page h1{font-size:25px;margin:0 0 7px}.pdf-page h2{font-size:19px;border-bottom:2px solid #176b87;padding-bottom:7px;margin:24px 0 12px}.pdf-page h3{font-size:15px;margin:15px 0 6px}.pdf-page p{font-size:11px;line-height:1.55;white-space:pre-wrap}.pdf-page img{max-width:100%;max-height:460px;object-fit:contain;display:block;margin:9px auto;border:1px solid #ddd}.pdf-page .pdf-video{font-size:11px;overflow-wrap:anywhere;margin:7px 0}.pdf-page .pdf-entry{border-bottom:1px solid #ddd;padding:8px 0}.pdf-page .pdf-small{font-size:10px;color:#555}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:30;left:-290px;top:64px;width:270px;height:calc(100vh - 64px);transition:left .2s;box-shadow:8px 0 25px #0001}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.main{padding:18px 14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.list-card{display:flex;overflow:auto;gap:5px}.list-item{white-space:nowrap}}
+@media(max-width:560px){.topbar{padding:0 12px;height:58px}.brand{font-size:14px}.brand small{font-size:8px}.sidebar{top:58px;height:calc(100vh - 58px)}.main{padding:15px 11px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.card h3{font-size:14px}.content-head{flex-direction:column}.content-head .toolbar{width:100%}.content-head .toolbar .btn{flex:1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.entry{padding:13px}.top-actions .btn span{display:none}.stat{font-size:22px}.modal{padding:15px}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<button class="btn small mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+<div class="brand">MECHNOTE <small>Mechanical Training Notebook</small></div>
+<span class="status" id="connectionStatus">Connecting…</span>
+<div class="top-actions"><button class="btn small" id="quickExportBtn">⇩ <span>Export</span></button><button class="btn small primary" id="newProjectTop">＋ <span>Project</span></button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="side-label">WORKSPACE</div>
+<button class="navbtn active" data-view="home">⌂ <span>Dashboard</span></button>
+<button class="navbtn" data-view="allprojects">▣ <span>All projects</span></button>
+<div class="side-label">YOUR PROJECTS</div>
+<div id="projectNav" class="project-list"></div>
+<div style="padding:12px 8px"><button class="btn small" style="width:100%" id="newProjectSide">＋ New project</button></div>
+<div class="side-label">REFERENCE NOTEBOOK</div>
+<div class="sub" style="padding:0 9px">Pipeline laying · Welding · RT/NDT · Coating · Hydrotesting · Mechanical instruments</div>
+</aside>
+<main class="main" id="main"></main>
+</div>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle">Add</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></section></div>
+<div class="toast" id="toast"></div>
+<div id="pdfStage"></div>
+
+<script>
+/* ==========================================================
+   SUPABASE CONFIGURATION
+   1. Replace SUPABASE_URL with your Project URL.
+   2. Replace SUPABASE_ANON_KEY with your publishable/anon key.
+   Never put a service_role/secret key in this HTML.
+   ========================================================== */
+const SUPABASE_URL = "https://ftmhlskgyjkdedmyqwhs.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0bWhsc2tneWprZGVkbXlxd2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODI0NjksImV4cCI6MjExMjM1ODQ2OX0.qXuiQiutb2Z9l1mi5aTs2gUKs2G_n_yVAUlRzkTxtdU";
+const STORAGE_BUCKET = "mech-notebook-media";
+
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => d ? new Date(d).toLocaleString() : "";
+const user = { id: "00000000-0000-0000-0000-000000000001" }; // Shared local workspace; no sign-in
+let db=null, projects=[], notebooks=[], sections=[], entries=[], media=[];
+let currentView="home", currentProject=null, currentNotebook=null, currentSection=null;
+let busy=false;
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
+function configured(){return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 40}
+async function init(){
+ if(!configured()){ $("#connectionStatus").textContent="Setup required"; renderSetupNotice(); return; }
+ try{
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  $("#connectionStatus").textContent="Cloud connected";
+  await refreshAll(); render();
+ }catch(e){console.error(e);$("#connectionStatus").textContent="Connection error";renderError(e.message)}
+}
+function renderSetupNotice(){ $("#main").innerHTML=`<div class="empty"><div class="symbol">⚙️</div><h3>Connect your Supabase project</h3><p>Open index.html in a text editor and replace the two configuration values near the top of the script. Then run the SQL setup file in Supabase.</p><p><b>Use the Project URL and anon/publishable key only.</b> Never paste a service-role key into a browser app.</p></div>`}
+function renderError(m){$("#main").innerHTML=`<div class="empty"><div class="symbol">⚠️</div><h3>Could not connect to Supabase</h3><p>${esc(m)}</p><p>Check the Project URL, anon key, internet connection, database tables and public access policies. Run the updated SQL setup script.</p><button class="btn primary" onclick="location.reload()">Try again</button></div>`}
+async function refreshAll(){
+ if(!db||!user)return;
+ const tables=["projects","notebooks","notebook_sections","notebook_entries","entry_media"];
+ const results=await Promise.all(tables.map(t=>db.from(t).select("*").order("created_at",{ascending:true})));
+ for(let i=0;i<results.length;i++){if(results[i].error)throw results[i].error;}
+ [projects,notebooks,sections,entries,media]=results.map(r=>r.data||[]);
+ // Public bucket: use stable public URLs directly; no user session is required.
+}
+function render(){renderNav(); if(currentView==="home")renderHome();else if(currentView==="allprojects")renderAllProjects();else if(currentView==="project")renderProject();else if(currentView==="notebook")renderNotebook();else if(currentView==="section")renderSection();}
+function renderNav(){
+ $("#projectNav").innerHTML=projects.map(p=>`<div class="project-link ${currentProject===p.id?'active':''}" data-project="${p.id}">📁 <span>${esc(p.name)}</span></div>`).join("");
+ $$(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView));
+ $$(".project-link").forEach(el=>el.onclick=()=>openProject(el.dataset.project));
+}
+function statCard(n,label,ico){return `<div class="card"><div class="card-top"><span class="tag">${ico}</span><span class="sub">${label}</span></div><div class="stat">${n}</div></div>`}
+function renderHome(){
+ const totalNotes=entries.length, totalMedia=media.length;
+ $("#main").innerHTML=`<div class="content-head"><div><div class="eyebrow">YOUR FIELD KNOWLEDGE BASE</div><h1 class="heading">Training dashboard</h1><div class="sub">Record what you learn on site. Keep every photo, measurement, question and answer organised.</div></div><div class="toolbar"><button class="btn primary" id="homeNewProject">＋ Create project</button></div></div>
+ <div class="grid" style="margin-bottom:20px">${statCard(projects.length,"Projects","📁")}${statCard(notebooks.length,"Notebooks","📓")}${statCard(totalNotes,"Entries / notes","✎")}${statCard(totalMedia,"Photos & videos","▧")}</div>
+ <div class="content-head"><div><h2 class="heading" style="font-size:20px">Your projects</h2><div class="sub">Create one project for each company, site, training or subject.</div></div><button class="btn" id="homeViewAll">View all →</button></div>
+ ${projects.length?`<div class="grid">${projects.map(projectCard).join("")}</div>`:emptyBlock("📘","Your notebook is ready","Create your first project, for example: Mechanical Practical Training – Company Name.","Create first project","createProject()")}
+ <div class="card" style="margin-top:18px"><h3>Suggested notebook subjects</h3><p>Pipeline construction · Mechanical instruments · Welding inspection · Radiographic testing · Protective coating · Hydrotesting · QA/QC documentation · Safety & permits · Daily training diary</p></div>`;
+ $("#homeNewProject").onclick=createProject;$("#homeViewAll").onclick=()=>navigate("allprojects");$$("[data-open-project]").forEach(b=>b.onclick=()=>openProject(b.dataset.openProject));
+}
+function projectCard(p){let ns=notebooks.filter(n=>n.project_id===p.id);return `<div class="card"><div class="card-top"><span class="tag">PROJECT</span><button class="btn small" data-edit-project="${p.id}">Edit</button></div><h3>${esc(p.name)}</h3><p>${esc(p.description||"No project description added yet.")}</p><p style="margin-top:12px">${ns.length} notebook(s) · ${entries.filter(e=>e.project_id===p.id).length} entries</p><div class="toolbar" style="margin-top:14px"><button class="btn primary small" data-open-project="${p.id}">Open project →</button><button class="btn small" data-export-project="${p.id}">PDF</button></div></div>`}
+function emptyBlock(icon,title,desc,button,action){return `<div class="empty"><div class="symbol">${icon}</div><h3>${title}</h3><p>${desc}</p><button class="btn primary" onclick="${action}">${button}</button></div>`}
+function renderAllProjects(){ $("#main").innerHTML=`<div class="content-head"><div><div class="eyebrow">WORKSPACE</div><h1 class="heading">All projects</h1><div class="sub">Each project can contain multiple notebooks, sections and notes.</div></div><button class="btn primary" id="allNew">＋ New project</button></div>${projects.length?`<div class="grid">${projects.map(projectCard).join("")}</div>`:emptyBlock("📁","No projects yet","Create a project to start recording your practical training.","Create project","createProject()")}`;$("#allNew").onclick=createProject;$$("[data-open-project]").forEach(b=>b.onclick=()=>openProject(b.dataset.openProject));$$("[data-edit-project]").forEach(b=>b.onclick=()=>editProject(b.dataset.editProject));$$("[data-export-project]").forEach(b=>b.onclick=()=>exportProject(b.dataset.exportProject));}
+function navigate(v){currentView=v;$("#sidebar").classList.remove("open");render()}
+function openProject(id){currentProject=id;currentNotebook=null;currentSection=null;currentView="project";render()}
+function renderProject(){
+ const p=projects.find(x=>x.id===currentProject);if(!p){navigate("allprojects");return}
+ const ns=notebooks.filter(n=>n.project_id===p.id);
+ $("#main").innerHTML=`<div class="crumb"><button onclick="navigate('allprojects')">All projects</button> / ${esc(p.name)}</div><div class="content-head"><div><div class="eyebrow">PROJECT</div><h1 class="heading">${esc(p.name)}</h1><div class="sub">${esc(p.description||"Add project description, company, location or training details.")}</div></div><div class="toolbar"><button class="btn" id="editP">Edit</button><button class="btn" id="exportP">⇩ Export PDF</button><button class="btn primary" id="addBook">＋ Notebook</button></div></div>
+ <div class="grid" style="margin-bottom:18px">${statCard(ns.length,"Notebooks","📓")}${statCard(entries.filter(e=>e.project_id===p.id).length,"Entries","✎")}${statCard(media.filter(m=>m.project_id===p.id).length,"Media files","▧")}</div>
+ ${ns.length?`<div class="grid">${ns.map(n=>`<div class="card"><div class="card-top"><span class="tag">NOTEBOOK</span><button class="btn small" data-edit-book="${n.id}">Edit</button></div><h3>${esc(n.title)}</h3><p>${esc(n.description||"No description")}</p><p style="margin-top:10px">${sections.filter(s=>s.notebook_id===n.id).length} sections · ${entries.filter(e=>e.notebook_id===n.id).length} entries</p><div class="toolbar" style="margin-top:13px"><button class="btn primary small" data-open-book="${n.id}">Open notebook →</button><button class="btn small" data-export-book="${n.id}">PDF</button></div></div>`).join("")}</div>`:emptyBlock("📓","No notebooks in this project","Add notebooks such as Daily Site Diary, Mechanical Instruments, Welding or Hydrotesting.","Add notebook","createNotebook()")}`;
+ $("#editP").onclick=()=>editProject(p.id);$("#exportP").onclick=()=>exportProject(p.id);$("#addBook").onclick=createNotebook;
+ $$("[data-open-book]").forEach(b=>b.onclick=()=>openNotebook(b.dataset.openBook));$$("[data-edit-book]").forEach(b=>b.onclick=()=>editNotebook(b.dataset.editBook));$$("[data-export-book]").forEach(b=>b.onclick=()=>exportNotebook(b.dataset.exportBook));
+}
+function openNotebook(id){currentNotebook=id;currentSection=null;currentView="notebook";render()}
+function renderNotebook(){
+ const n=notebooks.find(x=>x.id===currentNotebook),p=projects.find(x=>x.id===currentProject);if(!n||!p){navigate("home");return}
+ const ss=sections.filter(s=>s.notebook_id===n.id);
+ $("#main").innerHTML=`<div class="crumb"><button onclick="openProject('${p.id}')">${esc(p.name)}</button> / ${esc(n.title)}</div><div class="content-head"><div><div class="eyebrow">NOTEBOOK</div><h1 class="heading">${esc(n.title)}</h1><div class="sub">${esc(n.description||"Organise notes into sections. You can leave section descriptions blank.")}</div></div><div class="toolbar"><button class="btn" id="editN">Edit</button><button class="btn" id="exportN">⇩ PDF</button><button class="btn primary" id="addSection">＋ Section</button></div></div>
+ <div class="two-col"><div class="list-card"><div class="side-label">SECTIONS</div>${ss.map(s=>`<div class="list-item ${currentSection===s.id?'active':''}" data-section="${s.id}">▤ ${esc(s.title)}</div>`).join("")}<button class="btn small" style="width:100%;margin-top:8px" id="sideAddSection">＋ Add section</button></div><div>${currentSection?sectionPreview(currentSection):ss.length?`<div class="empty"><div class="symbol">🗂️</div><h3>Select a section</h3><p>Choose a section to view and add your practical training notes.</p></div>`:emptyBlock("🗂️","Start with a section","Examples: Daily Observations, Instruments, Welding, RT/NDT, Coating, Hydrotesting, Questions & Answers.","Add first section","createSection()")}</div></div>`;
+ $("#editN").onclick=()=>editNotebook(n.id);$("#exportN").onclick=()=>exportNotebook(n.id);$("#addSection").onclick=createSection;$("#sideAddSection").onclick=createSection;
+ $$("[data-section]").forEach(el=>el.onclick=()=>{currentSection=el.dataset.section;render()});
+ if(currentSection)wireSection(currentSection);
+}
+function sectionPreview(id){const s=sections.find(x=>x.id===id);if(!s)return "";const es=entries.filter(e=>e.section_id===id);return `<div class="content-head"><div><h2 class="heading" style="font-size:20px">${esc(s.title)}</h2><div class="sub">${esc(s.description||"")}</div></div><div class="toolbar"><button class="btn small" id="editS">Edit section</button><button class="btn primary small" id="addEntry">＋ Add note</button></div></div>${es.length?es.map(entryCard).join(""):emptyBlock("✎","No notes in this section","Add text, a question and answer, formulas, measurements, photos or videos. All fields can be left blank.","Add first note","createEntry()")}`}
+function wireSection(id){$("#editS").onclick=()=>editSection(id);$("#addEntry").onclick=createEntry;$$("[data-edit-entry]").forEach(b=>b.onclick=()=>editEntry(b.dataset.editEntry));$$("[data-delete-entry]").forEach(b=>b.onclick=()=>deleteEntry(b.dataset.deleteEntry));$$("[data-copy-entry]").forEach(b=>b.onclick=()=>copyEntry(b.dataset.copyEntry));$$("[data-media-delete]").forEach(b=>b.onclick=()=>deleteMedia(b.dataset.mediaDelete));}
+function entryCard(e){const ms=media.filter(m=>m.entry_id===e.id);let body=[e.description,e.question?`QUESTION:\n${e.question}`:"",e.answer?`ANSWER:\n${e.answer}`:"",e.formula?`FORMULA:\n${e.formula}`:"",e.example?`PRACTICAL EXAMPLE:\n${e.example}`:"",e.observation?`SITE OBSERVATION:\n${e.observation}`:"",e.measurement?`MEASUREMENTS:\n${e.measurement}`:"",e.reference?`STANDARD / REFERENCE:\n${e.reference}`:""].filter(Boolean).join("\n\n");return `<article class="entry"><div class="card-top"><div><h3>${esc(e.title||"Untitled note")}</h3><div class="entry-meta">${esc(e.entry_type||"Note")} · ${fmt(e.created_at)}</div></div><span class="tag">${ms.length} media</span></div>${body?`<div class="entry-body">${esc(body)}</div>`:""}${ms.length?`<div class="media-grid">${ms.map(m=>m.media_type==="video"?`<div class="media-item"><div style="height:125px;display:grid;place-items:center;font-size:32px">▶️</div><div class="media-caption"><a href="${esc(m.public_url)}" target="_blank" rel="noopener">Open video</a><br>${esc(m.caption||m.file_name||"Video")}</div></div>`:`<div class="media-item"><a href="${esc(m.public_url)}" target="_blank" rel="noopener"><img src="${esc(m.public_url)}" alt="${esc(m.caption||"Notebook photo")}"></a><div class="media-caption">${esc(m.caption||m.file_name||"Photo")}</div></div>`).join("")}</div>`:""}<div class="entry-actions"><button class="btn small" data-edit-entry="${e.id}">Edit</button><button class="btn small" data-copy-entry="${e.id}">Copy text</button><button class="btn small danger" data-delete-entry="${e.id}">Delete</button></div></article>`}
+function renderSection(){renderNotebook()}
+function modal(title,body,saveLabel,saveFn){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modalFoot").innerHTML=`<button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveModal">${saveLabel||"Save"}</button>`;$("#modalBackdrop").classList.add("show");$("#cancelModal").onclick=closeModal;$("#modalClose").onclick=closeModal;$("#saveModal").onclick=saveFn}
+function closeModal(){$("#modalBackdrop").classList.remove("show")}
+function val(id){return $(`#${id}`)?.value?.trim()||null}
+function formField(id,label,value="",type="text",placeholder="Optional"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value||"")}" placeholder="${placeholder}"></div>`}
+function textField(id,label,value="",placeholder="Optional"){return `<div class="field full"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}">${esc(value||"")}</textarea></div>`}
+async function saveRow(table,payload,id){let q=id?db.from(table).update(payload).eq("id",id):db.from(table).insert(payload);const {error}=await q;if(error)throw error;await refreshAll();render();closeModal();toast("Saved successfully")}
+async function createProject(){modal("Create project",`<div class="form-grid">${formField("pname","Project name *")}${formField("pcompany","Company / client (optional)")}${formField("plocation","Site / location (optional)")}${formField("pdate","Start date (optional)","","date")} ${textField("pdesc","Project description / purpose")}</div>`,"Create",async()=>{if(!val("pname"))return toast("Please enter a project name");try{await saveRow("projects",{user_id:user.id,name:val("pname"),company:val("pcompany"),location:val("plocation"),start_date:val("pdate"),description:val("pdesc")})}catch(e){toast(e.message)}})}
+async function editProject(id){let p=projects.find(x=>x.id===id);modal("Edit project",`<div class="form-grid">${formField("pname","Project name",p.name)}${formField("pcompany","Company / client",p.company)}${formField("plocation","Site / location",p.location)}${formField("pdate","Start date",p.start_date,"date")}${textField("pdesc","Description",p.description)}</div>`,"Save changes",async()=>{try{await saveRow("projects",{name:val("pname"),company:val("pcompany"),location:val("plocation"),start_date:val("pdate"),description:val("pdesc")},id)}catch(e){toast(e.message)}})}
+async function createNotebook(){modal("Add notebook",`<div class="form-grid">${formField("ntitle","Notebook title *")}${formField("nsubject","Subject / category")}${textField("ndesc","Description / purpose")}</div>`,"Create notebook",async()=>{if(!val("ntitle"))return toast("Notebook title is required");try{await saveRow("notebooks",{user_id:user.id,project_id:currentProject,title:val("ntitle"),subject:val("nsubject"),description:val("ndesc")})}catch(e){toast(e.message)}})}
+async function editNotebook(id){let n=notebooks.find(x=>x.id===id);modal("Edit notebook",`<div class="form-grid">${formField("ntitle","Title",n.title)}${formField("nsubject","Subject",n.subject)}${textField("ndesc","Description",n.description)}</div>`,"Save changes",async()=>{try{await saveRow("notebooks",{title:val("ntitle"),subject:val("nsubject"),description:val("ndesc")},id)}catch(e){toast(e.message)}})}
+async function createSection(){modal("Add section",`<div class="form-grid">${formField("stitle","Section title *")}${formField("sorder","Display order","","number")}${textField("sdesc","Section description")}</div>`,"Create section",async()=>{if(!val("stitle"))return toast("Section title is required");try{await saveRow("notebook_sections",{user_id:user.id,project_id:currentProject,notebook_id:currentNotebook,title:val("stitle"),sort_order:Number(val("sorder")||0),description:val("sdesc")})}catch(e){toast(e.message)}})}
+async function editSection(id){let s=sections.find(x=>x.id===id);modal("Edit section",`<div class="form-grid">${formField("stitle","Section title",s.title)}${formField("sorder","Display order",s.sort_order,"number")}${textField("sdesc","Description",s.description)}</div>`,"Save changes",async()=>{try{await saveRow("notebook_sections",{title:val("stitle"),sort_order:Number(val("sorder")||0),description:val("sdesc")},id)}catch(e){toast(e.message)}})}
+function entryForm(e={}){return `<div class="form-grid">${formField("etitle","Title / topic",e.title)}<div class="field"><label for="etype">Entry type</label><select id="etype">${["Note","Question & Answer","Practical procedure","Instrument reading","Formula / calculation","Daily observation","Safety","Reference"].map(x=>`<option ${e.entry_type===x?"selected":""}>${x}</option>`).join("")}</select></div>${textField("edesc","Main notes / explanation",e.description,"Write anything you learn…")}${textField("equestion","Question",e.question,"What is the question?")}${textField("eanswer","Answer",e.answer,"Write the answer…")}${textField("eformula","Formula / units / symbols",e.formula,"Formula and explain every symbol…")}${textField("eexample","Worked example / calculation",e.example,"Write values and solve step by step…")}${textField("eobservation","Practical site observation",e.observation,"What did you see or do on site?")}${textField("emeasure","Measurements / instrument readings",e.measurement,"Instrument, range, reading, units…")}${textField("ereference","Standard / clause / reference",e.reference,"Code, standard, drawing, document number…")}
+<div class="field full"><label>Photos and videos (multiple files allowed)</label><div class="upload-zone"><input id="emedia" type="file" accept="image/*,video/*" capture="environment" multiple><div class="hint">On Android, choose Camera to capture a photo or select existing files. You can add multiple photos and videos to this note.</div><div id="uploadPreview" class="hint"></div></div></div>
+<div class="field full"><label>Optional media caption / numbering note</label><input id="mediacaption" placeholder="Example: Photo 1 – pipe bevel before welding"></div></div>`}
+async function createEntry(){modal("Add training note",entryForm(),"Save note & upload media",async()=>{try{let payload={user_id:user.id,project_id:currentProject,notebook_id:currentNotebook,section_id:currentSection,title:val("etitle"),entry_type:$("#etype").value,description:val("edesc"),question:val("equestion"),answer:val("eanswer"),formula:val("eformula"),example:val("eexample"),observation:val("eobservation"),measurement:val("emeasure"),reference:val("ereference")};let {data,error}=await db.from("notebook_entries").insert(payload).select().single();if(error)throw error;await uploadFiles(data.id);await refreshAll();render();closeModal();toast("Note saved")}catch(e){toast(e.message)}});$("#emedia").onchange=previewFiles}
+async function editEntry(id){let e=entries.find(x=>x.id===id);modal("Edit training note",entryForm(e),"Save changes & upload new media",async()=>{try{let payload={title:val("etitle"),entry_type:$("#etype").value,description:val("edesc"),question:val("equestion"),answer:val("eanswer"),formula:val("eformula"),example:val("eexample"),observation:val("eobservation"),measurement:val("emeasure"),reference:val("ereference")};let {error}=await db.from("notebook_entries").update(payload).eq("id",id);if(error)throw error;await uploadFiles(id);await refreshAll();render();closeModal();toast("Changes saved")}catch(e){toast(e.message)}});$("#emedia").onchange=previewFiles}
+function previewFiles(){let files=[...$("#emedia").files];$("#uploadPreview").textContent=files.length?`${files.length} file(s) selected: ${files.map(f=>f.name).join(", ")}`:"No files selected"}
+async function uploadFiles(entryId){const files=[...($("#emedia")?.files||[])];for(const f of files){const ext=(f.name.split(".").pop()||"bin").replace(/[^a-zA-Z0-9]/g,"");const path=`${user.id}/${currentProject}/${entryId}/${crypto.randomUUID()}.${ext}`;const {error:upErr}=await db.storage.from(STORAGE_BUCKET).upload(path,f,{cacheControl:"3600",upsert:false,contentType:f.type||undefined});if(upErr)throw upErr;const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);const {error:dbErr}=await db.from("entry_media").insert({user_id:user.id,project_id:currentProject,notebook_id:currentNotebook,section_id:currentSection,entry_id:entryId,storage_path:path,public_url:data.publicUrl,file_name:f.name,media_type:f.type.startsWith("video/")?"video":"image",mime_type:f.type,caption:val("mediacaption")});if(dbErr)throw dbErr;}}
+async function deleteEntry(id){if(!confirm("Delete this note and its media records? Storage files may need separate cleanup if the SQL cascade is not configured."))return;try{const {error}=await db.from("notebook_entries").delete().eq("id",id);if(error)throw error;await refreshAll();render();toast("Note deleted")}catch(e){toast(e.message)}}
+async function deleteMedia(id){if(!confirm("Remove this media record?"))return;try{const m=media.find(x=>x.id===id);if(m?.storage_path)await db.storage.from(STORAGE_BUCKET).remove([m.storage_path]);const {error}=await db.from("entry_media").delete().eq("id",id);if(error)throw error;await refreshAll();render();toast("Media removed")}catch(e){toast(e.message)}}
+async function copyEntry(id){let e=entries.find(x=>x.id===id);let t=[e.title,e.description,e.question&&"QUESTION:\n"+e.question,e.answer&&"ANSWER:\n"+e.answer,e.formula&&"FORMULA:\n"+e.formula,e.example&&"EXAMPLE:\n"+e.example,e.observation&&"OBSERVATION:\n"+e.observation,e.measurement&&"MEASUREMENTS:\n"+e.measurement,e.reference&&"REFERENCE:\n"+e.reference].filter(Boolean).join("\n\n");try{await navigator.clipboard.writeText(t);toast("Note copied")}catch{toast("Clipboard not available in this browser")}}
+async function exportProject(id){await exportPDF({projectId:id})}
+async function exportNotebook(id){await exportPDF({notebookId:id})}
+async function exportAll(){await exportPDF({})}
+function pdfText(label,text){return text?`<h3>${esc(label)}</h3><p>${esc(text)}</p>`:""}
+async function exportPDF({projectId=null,notebookId=null}){
+ const pids=projectId?[projectId]:notebookId?[notebooks.find(n=>n.id===notebookId)?.project_id]:projects.map(p=>p.id);
+ const stage=$("#pdfStage");stage.innerHTML="";const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"p",unit:"mm",format:"a4",compress:true});
+ let first=true;
+ const videoLinks=[];
+ for(const pid of pids.filter(Boolean)){
+  const p=projects.find(x=>x.id===pid);if(!p)continue;
+  let selectedBooks=notebookId?[notebooks.find(n=>n.id===notebookId)].filter(Boolean):notebooks.filter(n=>n.project_id===pid);
+  let cover=document.createElement("div");cover.className="pdf-page";cover.innerHTML=`<div style="padding-top:100px"><div style="font-size:11px;letter-spacing:3px;color:#238b8e">MECHANICAL ENGINEERING · FIELD TRAINING RECORD</div><h1 style="font-size:34px;margin-top:20px">${esc(p.name)}</h1><p>${esc(p.description||"")}</p><p class="pdf-small">Company: ${esc(p.company||"—")} &nbsp; | &nbsp; Site: ${esc(p.location||"—")}</p><p class="pdf-small">Generated: ${new Date().toLocaleString()}</p><hr style="margin-top:35px"><p>Project training notebook</p></div>`;stage.appendChild(cover);
+  for(const n of selectedBooks){
+   let ss=sections.filter(s=>s.notebook_id===n.id);
+   for(const s of ss){
+    let es=entries.filter(e=>e.section_id===s.id);
+    let sec=document.createElement("div");sec.className="pdf-page";sec.innerHTML=`<div class="pdf-small">${esc(p.name)} / ${esc(n.title)}</div><h2>${esc(s.title)}</h2><p>${esc(s.description||"")}</p>`;
+    for(const e of es){
+     let div=document.createElement("div");div.className="pdf-entry";div.innerHTML=`<h3>${esc(e.title||"Untitled note")}</h3><div class="pdf-small">${esc(e.entry_type||"Note")} · ${fmt(e.created_at)}</div>${pdfText("Notes",e.description)}${pdfText("Question",e.question)}${pdfText("Answer",e.answer)}${pdfText("Formula",e.formula)}${pdfText("Worked example",e.example)}${pdfText("Site observation",e.observation)}${pdfText("Measurements",e.measurement)}${pdfText("Standard / reference",e.reference)}`;
+     const ms=media.filter(m=>m.entry_id===e.id);
+     for(const m of ms){if(m.media_type==="video"){videoLinks.push({label:m.caption||m.file_name||"Open video",url:m.public_url,project:p.name,notebook:n.title,section:s.title});div.innerHTML+=`<div class="pdf-video"><b>VIDEO LINK:</b> ${esc(m.caption||m.file_name||"Open video")}<br>${esc(m.public_url||"Reload app to refresh signed video link")}</div>`;}else{div.innerHTML+=`<div class="pdf-small">${esc(m.caption||m.file_name||"Photo")}</div><img crossorigin="anonymous" src="${esc(m.public_url)}" alt="Notebook photo">`;}}
+     sec.appendChild(div);
+    }
+    if(!es.length)sec.innerHTML+="<p>No entries recorded in this section.</p>";
+    stage.appendChild(sec);
+   }
+  }
+ }
+ const pages=[...stage.querySelectorAll(".pdf-page")];
+ if(!pages.length)return toast("Nothing to export");
+ toast("Preparing PDF… keep the app open");
+ try{
+  for(let i=0;i<pages.length;i++){
+   const canvas=await html2canvas(pages[i],{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false});
+   const img=canvas.toDataURL("image/jpeg",0.94);if(!first)doc.addPage();first=false;
+   const pageW=210,pageH=297,ratio=Math.min(pageW/canvas.width,pageH/canvas.height);
+   const w=canvas.width*ratio,h=canvas.height*ratio;doc.addImage(img,"JPEG",(pageW-w)/2,8,w,h,undefined,"FAST");
+  }
+  // Add real clickable PDF annotations for video links on dedicated index pages.
+  if(videoLinks.length){
+    doc.addPage();
+    let y=18; doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("VIDEO LINKS",14,y);y+=12;
+    doc.setFont("helvetica","normal");doc.setFontSize(9);
+    for(const v of videoLinks){
+      const label=`${v.project} / ${v.notebook} / ${v.section} — ${v.label}`;
+      const lines=doc.splitTextToSize(label,180);
+      if(y+lines.length*5+12>282){doc.addPage();y=18;}
+      doc.text(lines,14,y);y+=lines.length*5;
+      const linkText=doc.splitTextToSize(v.url||"Signed link unavailable; reload the app and export again.",180);
+      if(v.url){doc.setTextColor(20,100,150);doc.textWithLink(linkText[0],14,y,{url:v.url});}
+      else {doc.setTextColor(120);doc.text(linkText[0],14,y);}
+      doc.setTextColor(0);y+=10;
+    }
+  }
+  let name=projectId?(projects.find(p=>p.id===projectId)?.name||"project")+"_notebook":notebookId?(notebooks.find(n=>n.id===notebookId)?.title||"notebook"):"all_projects";
+  doc.save(name.toLowerCase().replace(/[^a-z0-9]+/g,"_")+".pdf");toast("PDF downloaded");
+ }catch(e){console.error(e);toast("PDF export failed. Check image access / internet and try again.");}
+}
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#newProjectTop").onclick=createProject;$("#newProjectSide").onclick=createProject;$("#quickExportBtn").onclick=()=>{if(projects.length===1)exportProject(projects[0].id);else if(projects.length)exportAll();else toast("Create a project first")};
+$$(".navbtn").forEach(b=>b.onclick=()=>navigate(b.dataset.view));
+$("#modalClose").onclick=closeModal;$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+window.createProject=createProject;window.createNotebook=createNotebook;window.createSection=createSection;window.createEntry=createEntry;window.navigate=navigate;window.openProject=openProject;window.openNotebook=openNotebook;
+init();
+</script>
+</body>
+</html>
 
